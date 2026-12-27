@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LifeOS — Your personal dashboard</title>
+  <meta name="description" content="LifeOS is a local-first personal dashboard: profile, goals, notes, calendar, fun widgets. Everything stays on your device." />
+  <meta name="theme-color" content="#f7f7f8" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f5bff'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='white' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- Onboarding (shown when no profile exists) -->
+  <section id="onboarding" class="onboarding hidden" aria-label="Set up your profile" hidden>
+    <div class="onboarding-card">
+      <div class="onboarding-brand"><span class="logo-mark" aria-hidden="true">◎</span> LifeOS</div>
+      <h1>Welcome. Let&rsquo;s set up your space.</h1>
+      <p class="onboarding-sub">Everything you enter stays on this device — no accounts, no servers.</p>
+
+      <form id="onboarding-form" novalidate>
+        <div class="ob-field">
+          <label for="ob-name">Full name <span class="req">*</span></label>
+          <input id="ob-name" name="name" type="text" autocomplete="name" placeholder="Your name" required />
+          <p class="field-error" data-error-for="name"></p>
+        </div>
+
+        <div class="ob-grid">
+          <div class="ob-field">
+            <label for="ob-dob">Date of birth <span class="req">*</span></label>
+            <input id="ob-dob" name="dob" type="date" required />
+            <p class="field-error" data-error-for="dob"></p>
+          </div>
+          <div class="ob-field">
+            <label for="ob-gender">Gender <span class="opt">(optional)</span></label>
+            <select id="ob-gender" name="gender">
+              <option value="">Prefer not to say</option>
+              <option>Female</option>
+              <option>Male</option>
+              <option>Non-binary</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ob-field">
+          <label for="ob-picture">Profile picture <span class="opt">(optional)</span></label>
+          <div class="ob-pic-row">
+            <div id="ob-pic-preview" class="ob-pic-preview" aria-hidden="true"><span>Preview</span></div>
+            <div class="ob-pic-actions">
+              <label class="btn btn-ghost" for="ob-picture">Choose image</label>
+              <input id="ob-picture" name="picture" type="file" accept="image/*" hidden />
+              <button type="button" id="ob-pic-remove" class="btn btn-ghost btn-subtle hidden">Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ob-field">
+          <label for="ob-bio">Short bio <span class="opt">(optional)</span></label>
+          <textarea id="ob-bio" name="bio" rows="2" maxlength="400" placeholder="One or two lines about you"></textarea>
+          <p class="field-hint"><span id="ob-bio-count">0</span>/400</p>
+        </div>
+
+        <div class="ob-field">
+          <label for="ob-color">Favorite color <span class="opt">(optional)</span></label>
+          <div id="ob-colors" class="ob-colors" role="radiogroup" aria-label="Favorite color">
+            <button type="button" class="swatch" data-color="Indigo" style="--sw:#4f5bff" role="radio" aria-checked="false"><span>Indigo</span></button>
+            <button type="button" class="swatch" data-color="Teal" style="--sw:#0d9488" role="radio" aria-checked="false"><span>Teal</span></button>
+            <button type="button" class="swatch" data-color="Rose" style="--sw:#e11d48" role="radio" aria-checked="false"><span>Rose</span></button>
+            <button type="button" class="swatch" data-color="Amber" style="--sw:#d97706" role="radio" aria-checked="false"><span>Amber</span></button>
+            <button type="button" class="swatch" data-color="Violet" style="--sw:#7c3aed" role="radio" aria-checked="false"><span>Violet</span></button>
+            <button type="button" class="swatch" data-color="Graphite" style="--sw:#52525b" role="radio" aria-checked="false"><span>Graphite</span></button>
+          </div>
+        </div>
+
+        <div class="ob-field">
+          <label for="ob-interests">Interests <span class="opt">(optional, comma-separated)</span></label>
+          <input id="ob-interests" name="interests" type="text" placeholder="Music, hiking, chess" />
+        </div>
+
+        <div class="ob-actions">
+          <p class="ob-skip-note">Only your name and birth date are required. You can complete the rest in Settings later.</p>
+          <button type="submit" class="btn btn-primary ob-submit">Create my space</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Shell -->
+  <div id="shell" class="shell hidden" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="logo-mark" aria-hidden="true">◎</span>
+        <span class="sidebar-title" id="dashboard-title">LifeOS</span>
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#/dashboard" class="nav-link" data-page="dashboard"><span class="nav-ico" data-icon="grid" aria-hidden="true"></span>Dashboard</a>
+        <a href="#/profile" class="nav-link" data-page="profile"><span class="nav-ico" data-icon="user" aria-hidden="true"></span>My Profile</a>
+        <a href="#/tasks" class="nav-link" data-page="tasks"><span class="nav-ico" data-icon="check-circle" aria-hidden="true"></span>Tasks</a>
+        <a href="#/calendar" class="nav-link" data-page="calendar"><span class="nav-ico" data-icon="calendar" aria-hidden="true"></span>Calendar</a>
+        <a href="#/notes" class="nav-link" data-page="notes"><span class="nav-ico" data-icon="note" aria-hidden="true"></span>Notes</a>
+        <a href="#/journal" class="nav-link" data-page="journal"><span class="nav-ico" data-icon="book" aria-hidden="true"></span>Journal</a>
+        <a href="#/news" class="nav-link" data-page="news"><span class="nav-ico" data-icon="newspaper" aria-hidden="true"></span>News</a>
+        <a href="#/fun" class="nav-link" data-page="fun"><span class="nav-ico" data-icon="sparkle" aria-hidden="true"></span>Fun Zone</a>
+        <a href="#/achievements" class="nav-link" data-page="achievements"><span class="nav-ico" data-icon="trophy" aria-hidden="true"></span>Achievements</a>
+        <a href="#/favorites" class="nav-link" data-page="favorites"><span class="nav-ico" data-icon="heart" aria-hidden="true"></span>Favorites</a>
+        <a href="#/settings" class="nav-link" data-page="settings"><span class="nav-ico" data-icon="sliders" aria-hidden="true"></span>Settings</a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button id="mini-profile" class="mini-profile" type="button" title="Open profile">
+          <span id="mini-avatar" class="avatar avatar-sm"></span>
+          <span class="mini-profile-meta">
+            <span id="mini-name" class="mini-name">…</span>
+            <span id="mini-age" class="mini-age"></span>
+          </span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Open menu">≡</button>
+        <div class="topbar-title" id="topbar-title">Dashboard</div>
+        <div class="topbar-right">
+          <span id="topbar-clock" class="topbar-clock" aria-hidden="true"></span>
+          <button id="theme-toggle" class="icon-btn" type="button" title="Switch theme" aria-label="Switch theme">◐</button>
+        </div>
+      </header>
+      <main id="page-root" class="page-root" tabindex="-1"></main>
+    </div>
+  </div>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <!-- Modal host -->
+  <div id="modal-root"></div>
+
+  <!-- SVG icon sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c1.4-3 4-4.5 7-4.5s5.6 1.5 7 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 10h16M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4.5h11.5L19 8v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5A0.5 0.5 0 0 1 5.5 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 4v4.5H20M8.5 12h7M8.5 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10.5 5 8 4.5 4.5 5v13.5c3.5-.5 6 0 7.5 1.5 1.5-1.5 4-2 7.5-1.5V5C16 4.5 13.5 5 12 6.5ZM12 6.5V19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 4l1.8 4.7L18.5 10l-4.7 1.8L12 16.5l-1.8-4.7L5.5 10l4.7-1.3L12 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v4.5a4 4 0 0 1-8 0V4ZM8 5H4.5c0 3 1.5 4.8 3.8 5.4M16 5h3.5c0 3-1.5 4.8-3.8 5.4M12 12.5v3M8.5 19.5 10 15.5h4l1.5 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-9.5a4 4 0 0 1 7-2.6 4 4 0 0 1 7 2.6c0 5-7 9.5-7 9.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 7h9M18 7h1M5 12h1M10 12h9M5 17h9M18 17h1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 4.5h4M8 7l.7 12.5h6.6L16 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M14.5 5.5 18.5 9.5 8 20H4v-4L14.5 5.5ZM13 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M6 15c-1.5 0-2.5-1-2.5-2.5C3.5 9 6 6.5 8.5 6v2.5C7.5 9 7 10 7 11h1.5V15H6Zm8 0c-1.5 0-2.5-1-2.5-2.5 0-3.5 2.5-6 5-6.5v2.5c-1 .5-1.5 1.5-1.5 2.5h1.5V15h-2.5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4m0 0h11l-2.5 3.5L17 11H6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-newspaper" viewBox="0 0 24 24"><path d="M4 5.5h14a1.5 1.5 0 0 1 1.5 1.5v10.5A2.5 2.5 0 0 1 17 20H6a2 2 0 0 1-2-2V5.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M18 20v-5h-4.5V20M18 9.5h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 9h7M7 12.5h7M7 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/widgets.js"></script>
+  <script src="js/gamify.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/news.js"></script>
+  <script src="js/tasks.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/features.js"></script>
+  <script src="js/customization.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
