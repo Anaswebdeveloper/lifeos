@@ -1,0 +1,156 @@
+/* ============================================================
+   LifeOS — wave-2 styles
+   Skill tree, reward inventory, quest board, companion.
+   Only adds classes NOT already in style.css / dashboard.css.
+   ============================================================ */
+
+/* ── skill tree ─────────────────────────────────────────────
+   Classes from js/skilltree.js:
+   .st-top .st-grid .st-branch .st-nodes .st-node
+   .st-node.is-unlocked .st-node.is-available
+   .st-node-ico .st-node-name .st-node-meta
+   ─────────────────────────────────────────────────────────── */
+.st-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.st-branch { margin-bottom: 0; }
+.st-nodes {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+.st-node {
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: .6rem .7rem;
+  background: var(--surface-2, var(--bg));
+  transition: border-color .15s, background .15s;
+}
+.st-node.is-unlocked {
+  border-color: var(--ok);
+  background: rgba(23, 151, 126, .07);
+}
+.st-node.is-available {
+  border-color: var(--accent);
+  background: var(--accent-soft, rgba(79, 91, 255, .06));
+}
+.st-node-ico { font-size: 1.2rem; line-height: 1; flex-shrink: 0; }
+.st-node-name { font-weight: 600; font-size: .9rem; }
+.st-node-meta { font-size: .78rem; opacity: .7; margin-top: .15rem; }
+.st-top { margin-bottom: .8rem; }
+
+/* btn-accent is used by skilltree unlock buttons */
+.btn-accent {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  border-color: var(--accent);
+}
+.btn-accent:hover { filter: brightness(1.08); background: var(--accent); }
+
+/* ── reward inventory (cosmetics) ───────────────────────────
+   Classes from js/cosmetics.js:
+   .cos-grid .cos-item .cos-item.locked .cos-item.is-active
+   .cos-preview .cos-swatch .cos-av .cos-title .cos-name .cos-meta
+   ─────────────────────────────────────────────────────────── */
+.cos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: .6rem;
+}
+.cos-item {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: .7rem;
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  background: var(--surface-2, var(--bg));
+  transition: border-color .15s, box-shadow .15s;
+}
+.cos-item.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft, rgba(79, 91, 255, .15));
+}
+.cos-item.locked { opacity: .5; }
+.cos-preview {
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+}
+.cos-swatch {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 7px;
+  display: block;
+}
+.cos-av {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 3px solid var(--line);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.cos-av[data-frame="frame-silver"] { border-color: #9aa4b2; }
+.cos-av[data-frame="frame-gold"]  { border-color: #c9a227; box-shadow: 0 0 8px rgba(201,162,39,.55); }
+.cos-av[data-frame="frame-neon"]  { border-color: #2ee6d6; box-shadow: 0 0 10px rgba(46,230,214,.8); }
+.cos-av[data-frame="frame-prism"] {
+  border: 3px solid conic-gradient(#ff6a3d, #c9a227, #2ee6d6, #4f5bff, #d64550);
+  border-radius: 50%;
+}
+.cos-title { font-weight: 700; font-size: .95rem; }
+.cos-name  { font-weight: 600; font-size: .88rem; }
+.cos-meta  { font-size: .74rem; opacity: .65; }
+
+/* ── quest board ────────────────────────────────────────────
+   Classes from js/quests.js:
+   .quest-card .quest-card.is-ready .quest-card.is-claimed
+   .quest-bar .quest-bar-fill
+   ─────────────────────────────────────────────────────────── */
+.quest-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2, var(--bg));
+  border: 1px solid var(--line);
+  overflow: hidden;
+  margin: .45rem 0 .6rem;
+}
+.quest-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width .35s ease;
+}
+.quest-card.is-ready { border-color: var(--ok); }
+.quest-card.is-claimed { opacity: .6; }
+.quest-card.is-claimed .quest-bar-fill { background: var(--ok); }
+
+/* ── companion ──────────────────────────────────────────────
+   Classes from js/companion.js:
+   .companion-card .companion-ico .companion-name
+   .companion-stage .companion-face
+   ─────────────────────────────────────────────────────────── */
+.companion-card {
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+.companion-ico  { font-size: 3.2rem; line-height: 1; }
+.companion-name { font-size: 1.25rem; font-weight: 700; margin-top: .5rem; }
+.companion-stage{ font-size: .8rem; color: var(--accent); font-weight: 600; }
+.companion-face { font-size: .85rem; opacity: .75; margin-top: .35rem; }
+
+/* ── badge-secret variant used by features.js achievements page ─ */
+.badge-card.badge-secret {
+  border: 1px dashed var(--warn);
+  background: rgba(194, 120, 3, .06);
+}

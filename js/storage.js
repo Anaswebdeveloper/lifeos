@@ -43,6 +43,10 @@
     gamify: 'gamify',       // { xpTotal, claimed: {task: ts, ...}, streak: {...}, protection: {used, bank} }
     rewards: 'rewards',     // daily reward claims: { lastClaim, history: [{date, type, label}] }
     levels: 'levels',       // { current, history: [{level, at}], badges: [ids] }
+    quests: 'quests',       // wave-2 daily quest board: { dateKey, quests: [...] }
+    skilltree: 'skilltree', // { unlocked: {nodeId: ts}, points: 0 }
+    cosmetics: 'cosmetics', // { owned: [ids], active: { theme, frame, title } }
+    companion: 'companion', // { name, born, stage, care: { mood, fullness, lastCare } }
     schemaVersion: 'schemaVersion'
   };
 
@@ -112,6 +116,10 @@
     set('news', { sources: [], hidden: {}, lastRefresh: null });
     set('newsBookmarks', { bookmarks: [], read: [], featured: null });
     set('weather', { unit: 'C', loc: null });
+    set('quests', defaultQuests());
+    set('skilltree', { unlocked: {}, points: 0 });
+    set('cosmetics', defaultCosmetics());
+    set('companion', defaultCompanion());
     set('schemaVersion', SCHEMA_VERSION);
     return clearCacheAll();
   }
@@ -120,7 +128,7 @@
   // LifeOS data is versioned so a future update can transform an older user's
   // data instead of discarding it. Each migration `up(m)` runs exactly once,
   // in order, when the stored version lags behind SCHEMA_VERSION.
-  var SCHEMA_VERSION = 2;
+  var SCHEMA_VERSION = 3;
 
   function defaultGamify() {
     return {
@@ -129,6 +137,17 @@
       streak: { current: 0, longest: 0, lastActiveDay: null },
       protection: { bank: 0, used: 0 } // streak-shield days earned in-app
     };
+  }
+
+  // wave-2 defaults
+  function defaultQuests() {
+    return { dateKey: null, quests: [] };
+  }
+  function defaultCosmetics() {
+    return { owned: ['theme-slate', 'frame-none'], active: { theme: 'theme-slate', frame: 'frame-none', title: null } };
+  }
+  function defaultCompanion() {
+    return { name: null, born: null, stage: 0, care: { mood: 80, fullness: 80, lastCare: null } };
   }
 
   var MIGRATIONS = {
@@ -141,6 +160,14 @@
       if (m.get('news') === undefined) m.set('news', { sources: [], hidden: {}, lastRefresh: null });
       if (m.get('newsBookmarks') === undefined) m.set('newsBookmarks', { bookmarks: [], read: [], featured: null });
       if (m.get('weather') === undefined) m.set('weather', { unit: 'C', loc: null });
+    },
+    // v2 -> v3: wave-2 gamification modules (quest board, skill tree,
+    // cosmetics inventory, companion).
+    3: function (m) {
+      if (m.get('quests') === undefined) m.set('quests', defaultQuests());
+      if (m.get('skilltree') === undefined) m.set('skilltree', { unlocked: {}, points: 0 });
+      if (m.get('cosmetics') === undefined) m.set('cosmetics', defaultCosmetics());
+      if (m.get('companion') === undefined) m.set('companion', defaultCompanion());
     }
   };
 

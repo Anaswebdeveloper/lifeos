@@ -449,6 +449,7 @@
 
   function achievementsPage(content) {
     if (Life.Gamify) Life.Gamify.registerBadges();
+    if (Life.Badge2) Life.Badge2.register();
     if (Life.achievementsRefresh !== Life.reloadPage) Life.achievementsRefresh = Life.reloadPage;
 
     var defs = Life.BadgeDefs || {};
@@ -458,32 +459,53 @@
     var unCount = 0;
     ids.forEach(function (id) { if (unlocked[id]) unCount++; });
 
+    // filter chips
+    var filter = 'all';
+    var wrap = el('section', 'card');
     var head = cardHead('Badges', chip(unCount + ' / ' + ids.length + ' unlocked', 'chip-accent'));
-    var card = el('section', 'card');
-    card.appendChild(head);
-    var grid = el('div', 'badge-grid');
-    ids.forEach(function (id) {
-      var d = defs[id];
-      var b = el('div', 'badge-card' + (unlocked[id] ? '' : ' locked'));
-      var ico = el('div', 'badge-ico');
-      ico.textContent = d.ico;
-      var nm = el('div', 'badge-name');
-      nm.textContent = d.name;
-      var ds = el('div', 'badge-desc');
-      ds.textContent = d.desc;
-      b.appendChild(ico);
-      b.appendChild(nm);
-      b.appendChild(ds);
-      if (unlocked[id]) {
-        var dt = el('div', 'badge-desc');
-        dt.style.color = 'var(--ok, #16a34a)';
-        dt.textContent = 'Unlocked ' + new Date(unlocked[id]).toLocaleDateString();
-        b.appendChild(dt);
-      }
-      grid.appendChild(b);
+    wrap.appendChild(head);
+    var filtRow = el('div', 'row');
+    filtRow.style.marginBottom = '.6rem';
+    ['all', 'unlocked', 'locked', 'secret'].forEach(function (f) {
+      var c = chip(f === 'all' ? 'All' : f === 'unlocked' ? 'Unlocked' : f === 'locked' ? 'Locked' : 'Secret', f === filter ? 'chip-accent' : '');
+      c.style.cursor = 'pointer';
+      c.addEventListener('click', function () { filter = f; wrap.innerHTML = ''; wrap.appendChild(filtRow); achievementsRender(wrap); });
+      filtRow.appendChild(c);
     });
-    card.appendChild(grid);
-    content.appendChild(card);
+    wrap.appendChild(filtRow);
+    achievementsRender(wrap);
+    content.appendChild(wrap);
+
+    function achievementsRender(w) {
+      var grid = el('div', 'badge-grid');
+      var secret = Life.Badge2 ? Life.Badge2 : null;
+      ids.forEach(function (id) {
+        var d = defs[id];
+        var isSecret = secret && secret.isSecret(id);
+        if (filter === 'secret' && !isSecret) return;
+        if (filter === 'secret' && !unlocked[id]) return; // locked secrets stay hidden
+        if (filter === 'unlocked' && !unlocked[id]) return;
+        if (filter === 'locked' && unlocked[id]) return;
+        var b = el('div', 'badge-card' + (unlocked[id] ? '' : ' locked') + (isSecret ? ' badge-secret' : ''));
+        var ico = el('div', 'badge-ico');
+        ico.textContent = (isSecret && !unlocked[id]) ? '❔' : d.ico;
+        var nm = el('div', 'badge-name');
+        nm.textContent = (isSecret && !unlocked[id]) ? '???' : d.name;
+        var ds = el('div', 'badge-desc');
+        ds.textContent = (isSecret && !unlocked[id]) ? 'A hidden achievement. Keep playing to discover it.' : d.desc;
+        b.appendChild(ico);
+        b.appendChild(nm);
+        b.appendChild(ds);
+        if (unlocked[id]) {
+          var dt = el('div', 'badge-desc');
+          dt.style.color = 'var(--ok, #16a34a)';
+          dt.textContent = 'Unlocked ' + new Date(unlocked[id]).toLocaleDateString();
+          b.appendChild(dt);
+        }
+        grid.appendChild(b);
+      });
+      w.appendChild(grid);
+    }
 
     var counters = ach.counters || {};
     if (Object.keys(counters).length) {

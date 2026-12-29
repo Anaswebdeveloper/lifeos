@@ -282,9 +282,13 @@
   var PAGES_DEFAULT = 'dashboard';
   var TITLES = {
     dashboard: 'Dashboard', profile: 'My Profile', tasks: 'Tasks',
-    calendar: 'Calendar', notes: 'Notes', journal: 'Journal',
+    calendar: 'Calendar', timeline: 'Timeline', bucket: 'Bucket List',
+    wrapped: 'Life Wrapped', vision: 'Vision Board',
+    notes: 'Notes', journal: 'Journal',
     news: 'News',
-    fun: 'Fun Zone', achievements: 'Achievements', favorites: 'Favorites', settings: 'Settings'
+    fun: 'Fun Zone', achievements: 'Achievements', favorites: 'Favorites',
+    quests: 'Quest Board', skilltree: 'Skill Tree', rewards: 'Reward Inventory',
+    companion: 'Companion', settings: 'Settings'
   };
 
   function parseRoute() {

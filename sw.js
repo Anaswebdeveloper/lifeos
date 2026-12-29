@@ -5,13 +5,14 @@
    (RSS feeds, weather API) with a cache fallback.
    ============================================================ */
 
-var CACHE = 'lifeos-shell-v1';
+var CACHE = 'lifeos-shell-v2';
 var SHELL = [
   'index.html',
   'manifest.json',
   'css/style.css',
   'css/dashboard.css',
   'css/responsive.css',
+  'css/wave2.css',
   'js/storage.js',
   'js/data.js',
   'js/profile.js',
@@ -21,8 +22,14 @@ var SHELL = [
   'js/news.js',
   'js/tasks.js',
   'js/calendar.js',
+  'js/lifestyle.js',
   'js/features.js',
   'js/customization.js',
+  'js/badges2.js',
+  'js/skilltree.js',
+  'js/cosmetics.js',
+  'js/quests.js',
+  'js/companion.js',
   'js/app.js',
   'assets/icons/icon-192.png',
   'assets/icons/icon-512.png'
