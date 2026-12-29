@@ -47,6 +47,14 @@
     skilltree: 'skilltree', // { unlocked: {nodeId: ts}, points: 0 }
     cosmetics: 'cosmetics', // { owned: [ids], active: { theme, frame, title } }
     companion: 'companion', // { name, born, stage, care: { mood, fullness, lastCare } }
+    timeline_items: 'timeline_items', // wave-1 life timeline entries
+    bucket_list: 'bucket_list',       // wave-1 bucket list entries
+    vision_items: 'vision_items',     // wave-1 vision board entries
+    triviaQs: 'triviaQs',            // custom trivia questions
+    worldclock: 'worldclock',        // wave-3: { zones: [IANA zone ids] }
+    finance: 'finance',              // wave-3: { accounts: [], txns: [], budgets: [] }
+    bookmarks: 'bookmarks',          // wave-3: [ { id, title, url, tag, fav, added } ]
+    notifications: 'notifications', // wave-3: { items: [], read: [] }
     schemaVersion: 'schemaVersion'
   };
 
@@ -120,6 +128,10 @@
     set('skilltree', { unlocked: {}, points: 0 });
     set('cosmetics', defaultCosmetics());
     set('companion', defaultCompanion());
+    set('worldclock', defaultWorldClock());
+    set('finance', defaultFinance());
+    set('bookmarks', defaultBookmarks());
+    set('notifications', defaultNotifications());
     set('schemaVersion', SCHEMA_VERSION);
     return clearCacheAll();
   }
@@ -128,7 +140,7 @@
   // LifeOS data is versioned so a future update can transform an older user's
   // data instead of discarding it. Each migration `up(m)` runs exactly once,
   // in order, when the stored version lags behind SCHEMA_VERSION.
-  var SCHEMA_VERSION = 3;
+  var SCHEMA_VERSION = 4;
 
   function defaultGamify() {
     return {
@@ -150,6 +162,20 @@
     return { name: null, born: null, stage: 0, care: { mood: 80, fullness: 80, lastCare: null } };
   }
 
+  // wave-3 defaults
+  function defaultWorldClock() {
+    return { zones: [] };
+  }
+  function defaultFinance() {
+    return { accounts: [], txns: [], budgets: [] };
+  }
+  function defaultBookmarks() {
+    return [];
+  }
+  function defaultNotifications() {
+    return { items: [], read: [] };
+  }
+
   var MIGRATIONS = {
     // v1 -> v2: introduce the gamified + news + weather data model.
     2: function (m) {
@@ -168,6 +194,14 @@
       if (m.get('skilltree') === undefined) m.set('skilltree', { unlocked: {}, points: 0 });
       if (m.get('cosmetics') === undefined) m.set('cosmetics', defaultCosmetics());
       if (m.get('companion') === undefined) m.set('companion', defaultCompanion());
+    },
+    // v3 -> v4: wave-3 smart dashboard (world clock, finance, bookmarks,
+    // notification center) + export parity for wave-1 keys.
+    4: function (m) {
+      if (m.get('worldclock') === undefined) m.set('worldclock', defaultWorldClock());
+      if (m.get('finance') === undefined) m.set('finance', defaultFinance());
+      if (m.get('bookmarks') === undefined) m.set('bookmarks', defaultBookmarks());
+      if (m.get('notifications') === undefined) m.set('notifications', defaultNotifications());
     }
   };
 

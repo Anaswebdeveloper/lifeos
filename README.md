@@ -1,185 +1,67 @@
 # LifeOS
 
-**My personal dashboard. My space. My rules.**
+A local-first personal dashboard. One place for your profile, goals, tasks, notes, journal,
+calendar, news, weather, and a set of fun widgets — with gamification (XP, streaks, daily
+rewards, achievements) to keep daily check-ins satisfying.
 
-LifeOS is a personal dashboard I'm building to bring everything I need into one place. It's designed to be customizable, interactive, and actually fun to use.
+**No accounts. No servers. No tracking.** Everything is stored on your device in
+`localStorage` + IndexedDB. You can install it offline and it keeps working — the
+weather and news panels degrade gracefully to cached content when you're not connected.
 
-Think of it as a little personal operating system where I can manage my daily activities, track progress, discover interesting things, and customize pretty much everything.
+## Run it
 
-## ✨ Features
+LifeOS is plain static files. Serve the folder over HTTP (a service worker requires a
+`http://` origin, not `file://`):
 
-### 👤 Personal Profile
-
-- Custom profile with full name, birthday, gender, and profile picture.
-- Personalized greetings.
-- Age and birthday countdown.
-- Editable personal information.
-
-### ⚡ XP & Leveling System
-
-- Earn XP by completing activities and challenges.
-- Level up as you make progress.
-- Unlock achievements and badges.
-- Track your overall progress.
-- Special rewards for reaching milestones.
-
-### 🔥 Streaks & Daily Rewards
-
-- Daily activity streaks.
-- Longest streak tracking.
-- Daily login rewards.
-- Mystery rewards.
-- Daily challenges.
-- Special rewards for maintaining streaks.
-
-### 🌤️ Weather
-
-- Current weather conditions.
-- Temperature and weather forecasts.
-- Location-based weather.
-- Customizable temperature units.
-
-### 📰 Personalized News
-
-- News based on my interests.
-- Choose topics I'm interested in.
-- Browse different news categories.
-- Bookmark interesting articles.
-- Keep track of recently read articles.
-
-### 📅 Productivity
-
-- To-do lists.
-- Daily goals.
-- Habit tracker.
-- Personal notes.
-- Calendar and reminders.
-- Daily journal.
-- Pomodoro timer.
-
-### 🎮 Fun Features
-
-- Daily quotes.
-- Random fun facts.
-- Daily trivia.
-- Random decision maker.
-- Would You Rather.
-- Spin the Wheel.
-- Random activity generator.
-- Mini-games.
-
-### 🎨 Customization
-
-- Light and dark themes.
-- Custom accent colors.
-- Custom backgrounds.
-- Multiple dashboard layouts.
-- Drag-and-drop widgets.
-- Adjustable widget sizes.
-- Custom fonts.
-- Show or hide dashboard sections.
-- Save custom dashboard presets.
-
-## 🔒 Privacy & Storage
-
-One of the main things I wanted with LifeOS was privacy.
-
-- Personal information is stored locally.
-- No account or registration required.
-- No traditional backend database.
-- LocalStorage and IndexedDB for data persistence.
-- JSON export and import for backups.
-- Offline support where possible.
-
-Weather and news may require an internet connection.
-
-## 🛠️ Built With
-
-- HTML5
-- CSS3
-- JavaScript
-- LocalStorage
-- IndexedDB
-- Progressive Web App (PWA)
-
-## 🚀 Getting Started
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/YOUR-USERNAME/LifeOS.git
-   ```
-
-2. Open the project folder.
-
-3. Run it using a local development server.
-
-   For example, with VS Code, you can use the Live Server extension.
-
-4. Open the local URL in your browser and complete the initial setup.
-
-**Note:** Some browser features, including service workers, require localhost or HTTPS.
-
-## 📁 Project Structure
-
-```text
-LifeOS/
-├── index.html
-├── css/
-│   ├── style.css
-│   ├── dashboard.css
-│   └── responsive.css
-├── js/
-│   ├── app.js
-│   ├── profile.js
-│   ├── storage.js
-│   ├── widgets.js
-│   ├── tasks.js
-│   ├── calendar.js
-│   ├── customization.js
-│   └── features.js
-├── assets/
-│   └── icons/
-├── manifest.json
-└── README.md
+```powershell
+cd LifeOS
+python -m http.server 8000
 ```
 
-## 🗺️ Roadmap
+Then open http://localhost:8000.
 
-Things I want to implement and improve:
+(If you don't have Python: `npx http-server`, `npx serve`, or any static file server pointed
+at the `LifeOS` folder works.)
 
-- [x] Initial dashboard concept
-- [x] Complete profile system
-- [x] XP and leveling system
-- [x] Streaks and daily rewards
-- [x] Personalized news feed
-- [x] Weather integration
-- [x] Fully customizable dashboard
-- [x] Widget library
-- [x] Achievements and badges
-- [x] Offline support
-- [x] PWA installation
-- [x] Improved mobile experience
-- [ ] More mini-games and interactive features
+## What's inside
 
-## 💡 Why LifeOS?
+- **Dashboard** — a customizable widget grid. Drag to reorder, resize, add/remove widgets,
+  and apply or save presets (Minimal, Productivity, Gaming, Aesthetic, Information Hub,
+  Developer, Complete).
+- **Profile** — name, birth date, avatar, bio, interests. Drives greetings and personalization.
+- **Tasks & Goals** — daily tasks, multi-day goals, and habit streaks.
+- **Calendar & Journal** — events plus a daily journal with a mood note.
+- **Notes** — quick scratchpad notes.
+- **News** — your own feed list. Add a few RSS/JSON headlines you trust; content is cached
+  so you can read it offline. Nothing is invented — if a feed can't be reached, you see the
+  last cached items or an empty state, never fake headlines.
+- **Weather** — current conditions, hourly and 5-day forecast. Location is only requested
+  when you ask for it, with manual city search as the default.
+- **Fun Zone** — a couple of light interactive widgets to make the space feel like yours.
+- **Achievements** — XP, levels, streak milestones, and badges that unlock as you use the app.
+- **Favorites** — save the things you keep coming back to.
+- **Settings** — appearance (theme, accent color, font, size, roundedness, glass, opacity,
+  motion), your XP reward rates, news interests, weather preferences, dashboard layout, and
+  full **data export / import / backup**.
 
-I wanted something that combines productivity, personalization, and entertainment without having to jump between a bunch of different applications.
+## Data & privacy
 
-I also wanted users to have control over their own data and how their dashboard looks.
+- All personal data lives in your browser's storage under the `lifeos:` namespace
+  (light data in `localStorage`, larger payloads in IndexedDB).
+- **Export** downloads a single JSON backup of everything; **Import** restores it.
+- **Reset** wipes the app's local data on this device only.
+- No analytics, no telemetry, no third-party requests beyond the weather/news providers
+  you explicitly enable.
 
-LifeOS is an ongoing project, and there's plenty more I'd like to add to it.
+## File map
 
-## 🤝 Contributing
-
-Suggestions, bug reports, and contributions are welcome!
-
-Feel free to open an issue or submit a pull request.
-
-## 📜 License
-
-[Choose a license] before distributing or accepting contributions.
-
----
-
-**LifeOS — Make your own space.**
+```
+index.html        app shell + nav
+manifest.json     install / PWA metadata
+css/              style.css (design system) · dashboard.css · responsive.css
+js/               storage.js · data.js · profile.js · widgets.js · gamify.js ·
+                  weather.js · news.js · tasks.js · calendar.js · features.js ·
+                  customization.js · app.js (router + boot)
+sw.js             service worker (offline shell + caching)
+assets/icons/     install icons
+```

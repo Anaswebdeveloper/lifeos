@@ -288,7 +288,7 @@
     news: 'News',
     fun: 'Fun Zone', achievements: 'Achievements', favorites: 'Favorites',
     quests: 'Quest Board', skilltree: 'Skill Tree', rewards: 'Reward Inventory',
-    companion: 'Companion', settings: 'Settings'
+    companion: 'Companion', worldclock: 'World Clock', finance: 'Finance', bookmarks: 'Bookmarks', search: 'Search', notifications: 'Notifications', settings: 'Settings'
   };
 
   function parseRoute() {

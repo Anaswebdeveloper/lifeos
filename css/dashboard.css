@@ -27,6 +27,7 @@
   font-weight: 700;
   font-size: var(--fs-lg);
   letter-spacing: -0.01em;
+  flex-shrink: 0;
 }
 .logo-mark {
   display: inline-flex;
@@ -40,7 +41,20 @@
   flex-shrink: 0;
 }
 
-.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
+.nav::-webkit-scrollbar { width: 6px; }
+.nav::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 3px; }
+.nav::-webkit-scrollbar-track { background: transparent; }
 .nav-link {
   display: flex;
   align-items: center;
@@ -56,7 +70,7 @@
 .nav-link.active { background: var(--accent-soft); color: var(--accent); font-weight: 650; }
 .nav-ico { width: 1.2em; flex-shrink: 0; }
 
-.sidebar-foot { margin-top: auto; padding-top: 0.75rem; }
+.sidebar-foot { margin-top: auto; padding-top: 0.75rem; flex-shrink: 0; }
 .mini-profile {
   display: flex;
   align-items: center;

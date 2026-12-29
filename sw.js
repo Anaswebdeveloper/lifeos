@@ -5,7 +5,7 @@
    (RSS feeds, weather API) with a cache fallback.
    ============================================================ */
 
-var CACHE = 'lifeos-shell-v2';
+var CACHE = 'lifeos-shell-v3';
 var SHELL = [
   'index.html',
   'manifest.json',

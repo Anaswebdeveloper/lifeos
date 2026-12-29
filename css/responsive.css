@@ -9,6 +9,12 @@
   .dash-toolbar-actions { margin-left: 0; width: 100%; }
 }
 
+/* narrow desktops: slim the sidebar so it never crowds the content */
+@media (max-width: 1240px) {
+  :root { --sidebar-w: 200px; }
+  .nav-link { padding: 0.45rem 0.5rem; }
+}
+
 /* mobile sidebar */
 @media (max-width: 860px) {
   .sidebar {
